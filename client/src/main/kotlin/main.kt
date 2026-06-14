@@ -12,9 +12,9 @@ import retrofit2.converter.scalars.ScalarsConverterFactory
  *   ./gradlew :client:run --args="20 20"  // maxRequestsPerHost=20, 요청 20개 (실험 2)
  *   ./gradlew :client:run --args="1 20"   // maxRequestsPerHost=1,  요청 20개 (실험 3)
  */
-fun main(args: Array<String>) = runBlocking {
-    val maxRequestsPerHost = args.getOrNull(0)?.toIntOrNull() ?: 5
-    val requestCount = args.getOrNull(1)?.toIntOrNull() ?: 20
+fun main() = runBlocking {
+    val maxRequestsPerHost =  5
+    val requestCount = 20
 
     println("maxRequestsPerHost=$maxRequestsPerHost, requestCount=$requestCount")
 
