@@ -13,13 +13,15 @@ import retrofit2.converter.scalars.ScalarsConverterFactory
  *   ./gradlew :client:run --args="1 20"   // maxRequestsPerHost=1,  요청 20개 (실험 3)
  */
 fun main() = runBlocking {
-    val maxRequestsPerHost =  5
-    val requestCount = 20
+    val maxRequestsPerHost: Int? = null
+    val requestCount= 20
 
     println("maxRequestsPerHost=$maxRequestsPerHost, requestCount=$requestCount")
 
     val dispatcher = Dispatcher().apply {
-        this.maxRequestsPerHost = maxRequestsPerHost
+        maxRequestsPerHost?.let {
+            this.maxRequestsPerHost = it
+        }
     }
 
     val okHttpClient = OkHttpClient.Builder()
